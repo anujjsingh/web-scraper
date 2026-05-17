@@ -1,3 +1,4 @@
+import os
 import sqlite3
 import json
 import io
@@ -5,7 +6,8 @@ import csv
 from datetime import datetime
 from typing import Optional
 
-DB_PATH = "scraper.db"
+# Render persistent disk: set DB_PATH=/data/scraper.db in env vars
+DB_PATH = os.environ.get("DB_PATH", "scraper.db")
 
 
 def get_conn():

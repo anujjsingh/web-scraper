@@ -7,3 +7,9 @@ services:
     envVars:
       - key: PORT
         value: 10000
+      - key: DB_PATH
+        value: /data/scraper.db
+    disk:
+      name: scraper-data
+      mountPath: /data
+      sizeGB: 1
